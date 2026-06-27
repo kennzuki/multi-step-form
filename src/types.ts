@@ -18,10 +18,20 @@ export const billingInfoSchema = z.object({
     cardNumber: z.string().min(16, { message: "not valid Card number" }),
     cardExpiry: z.date().min(1, { message: "Card expiry is required" }),
     cardCVV: z.string().min(3, { message: "Card CVV is the wrong length" }),
-   
+
 });
 
 export type PersonalInfo = z.infer<typeof personalInfoSchema>;
 export type ProfessionalInfo = z.infer<typeof professionalInfoSchema>;
 export type BillingInfo = z.infer<typeof billingInfoSchema>;
+export type StepFormData = {
+    PersonalInfo|ProfessionalInfoSchema|BillingInfoSchema
+};
 
+export type AllFormFields = PersonalInfo | ProfessionalInfo | BillingInfo;
+
+export interface Step{
+  id:string;
+  name:string;
+  icon:React.ComponentType<{className?: string}>;
+}
