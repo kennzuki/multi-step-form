@@ -10,7 +10,7 @@ export const personalInfoSchema = z.object({
 export const professionalInfoSchema = z.object({
     company: z.string().min(1, { message: "Company is required" }),
     position: z.string().min(1, { message: "Position is required" }),
-    experience: z.string().enum(["0-2", "3-5", "6-10", "10+"]),
+    experience: z.enum(["0-2", "3-5", "6-10", "10+"]),
 });
 
 export const billingInfoSchema = z.object({
